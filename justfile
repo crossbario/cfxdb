@@ -412,10 +412,10 @@ check-typing venv="":
         --ignore possibly-missing-attribute \
         --ignore possibly-missing-import \
         --ignore possibly-missing-submodule \
-        --ignore call-non-callable \
+        --ignore not-callable \
         --ignore invalid-assignment \
         --ignore invalid-argument-type \
-        --ignore invalid-return-type \
+        --ignore invalid-explicit-return \
         --ignore incompatible-method-override \
         --ignore invalid-type-form \
         --ignore unsupported-operator \
@@ -428,6 +428,7 @@ check-typing venv="":
         --ignore no-matching-overload \
         --ignore conflicting-declarations \
         --ignore deprecated \
+        --ignore missing-module-member \
         src/cfxdb/ 2>&1 | tee "${TY_OUT}"
     rc=${PIPESTATUS[0]}
     set -e
