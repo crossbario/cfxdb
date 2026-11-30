@@ -8,13 +8,20 @@ This document contains a reverse-chronological list of changes to cfxdb.
     For detailed release information including artifacts,
     see :doc:`releases`.
 
-Unreleased
-----------
+26.11.1 (2026-11-30)
+--------------------
 
 **Other**
 
 * ``just check-typing`` passes again with ty 0.0.98 and later: ty 0.0.97 renamed the rule ``unresolved-import`` to ``import-not-found``, and since 0.0.98 the old name in the ``--ignore`` list is reported as ``renamed-rule``, which failed the check (#145)
+* Type-checking: fixed the 5 ``missing-union-attribute`` sites in ``src/cfxdb/`` and now enforce that ``ty`` rule in ``just check-typing`` instead of ignoring it (#149)
+* ``just check-typing`` tracks ``ty``'s renamed diagnostic rule names so the typing gate keeps passing as the checker evolves, and reports a renamed rule as an error after the diagnostics it affects, so a silently-reactivated rule cannot pass unnoticed: ty 0.0.100's renames, plus — surfaced when the coordinated-release CI floated to ty 0.0.111 — ``call-non-callable`` → ``not-callable`` and ``invalid-return-type`` → ``invalid-explicit-return``; ty 0.0.111's new ``missing-module-member`` diagnostic (on dynamically-provided imports such as ``txaio.time_ns``) is ignored alongside the existing import/attribute rules (#148)
+* Fleet: materialize ``python-package`` aspect membership and apply the shared WAMP fleet aspect rollouts — ``python-package`` (including house MIT headers and the generated-``__init__.py`` header revert; #125, #128, #131, #133, #136), Way-A (#142) and ``gh-actions`` (#154) — and bump the ``.cicd`` submodule to wamp-cicd ``4c2f9ac`` (#139)
 * Adopt the contribution workflow shared by all WAMP projects: ``CONTRIBUTING.md``, the pull request template and ``.audit/README.md`` are deployed byte-identically from wamp-cicd (GitHub issue first, red → green tests, AI-assistance disclosure) and kept in sync by a CI drift check; project-specific notes moved to a new ``DEVELOPMENT.md``. ``.cicd`` and ``.ai`` are pinned to the same commits across the WAMP fleet, and the shared workflow recipes (``just where``, ``new-branch``, ``publish``, ``land``) are imported; the release meta-recipe ``publish`` is renamed ``publish-release`` (#121)
+
+**Dependencies**
+
+* Floors unchanged: ``zlmdb>=26.6.1``, ``autobahn[all]>=26.6.1``. The FlatBuffers schemas (cfxdb ↔ autobahn are a schema pair) did not change this cycle, so the pair floor does not need to move; crossbar pins the coordinated 26.11.1 floor for the group
 
 26.6.1 (2026-06-18)
 -------------------
