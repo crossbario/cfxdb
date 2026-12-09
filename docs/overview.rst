@@ -29,7 +29,7 @@ Key Features
 * **High Performance**: Direct memory-mapped access to data
 * **FlatBuffers Serialization**: Efficient binary serialization
 * **Schema Definitions**: Typed database schemas for Crossbar.io
-* **Python Native**: Pure Python implementation for CPython and PyPy
+* **Python Native**: Pure Python implementation, running on CPython (PyPy support is temporarily gated on NumPy shipping PyPy wheels again; see :doc:`installation`)
 
 .. note::
 

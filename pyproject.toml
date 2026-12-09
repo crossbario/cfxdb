@@ -4,10 +4,10 @@ build-backend = "hatchling.build"
 
 [project]
 name = "cfxdb"
-version = "26.11.1"
+version = "26.12.1.dev1"
 description = "Crossbar.io Database - Core database access classes for Crossbar.io"
 readme = "README.md"
-requires-python = ">=3.11"
+requires-python = ">=3.12"
 license = "MIT"
 authors = [
     {name = "typedef int GmbH", email = "contact@typedefint.eu"}
@@ -23,10 +23,10 @@ classifiers = [
     "Operating System :: OS Independent",
     "Programming Language :: Python",
     "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
     "Programming Language :: Python :: Implementation :: CPython",
     "Programming Language :: Python :: Implementation :: PyPy",
     "Topic :: Communications",
@@ -51,6 +51,15 @@ dependencies = [
     #   The [all] extra ensures FlatBuffers serialization support is available.
     "zlmdb>=26.6.1",
     "autobahn[all]>=26.6.1",
+
+    # NumPy: a direct, import-time requirement of cfxdb. Every timestamp column
+    # in the hand-written model classes is typed numpy.datetime64[ns], and
+    # several public model properties carry eager (def-level) np.datetime64
+    # annotations that evaluate at import, so `import cfxdb` requires NumPy.
+    # Declared explicitly here rather than relied upon transitively: zLMDB made
+    # NumPy optional in 26.12.1 (crossbario/zlmdb#224), so the old transitive
+    # path no longer guarantees NumPy is installed. See crossbario/cfxdb#161.
+    "numpy>=1.24.1",
 
     # Ethereum/Web3 stack (for XBR market maker and network schemas)
     "eth-abi>=5.1.0",
@@ -160,7 +169,7 @@ exclude = [
 [tool.ruff]
 extend-exclude = [".ai", ".autobahn-crossbar-ai", ".cicd"]
 line-length = 119
-target-version = "py311"
+target-version = "py312"
 # Exclude generated flatbuffers code from linting
 exclude = ["src/cfxdb/gen"]
 
