@@ -8,6 +8,19 @@ This document contains a reverse-chronological list of changes to cfxdb.
     For detailed release information including artifacts,
     see :doc:`releases`.
 
+26.12.1
+-------
+
+**Other**
+
+* **NumPy is now a direct, explicit dependency.** cfxdb has always required NumPy at import time — ``numpy.datetime64`` is the type of every timestamp column in the hand-written model classes, and several public model properties carry eager (def-level) ``np.datetime64`` annotations that evaluate on import — but it only declared NumPy *transitively* via ``zlmdb``. zLMDB made NumPy optional in 26.12.1 (crossbario/zlmdb#224), so cfxdb now declares ``numpy>=1.24.1`` in its own ``[project].dependencies`` to guarantee NumPy is installed. This only makes an existing requirement explicit; it changes nothing about current installs (#161)
+* Runtime support moves to **Python 3.12+**: drop CPython 3.11, add **CPython 3.15**. ``requires-python`` is now ``>=3.12`` and the trove classifiers, ruff ``target-version``, the ``justfile`` environments (``ENVS``) and the CI test matrix build and test ``cpy312``/``cpy313``/``cpy314``/``cpy315``. The last cfxdb release supporting CPython 3.11 is the 26.11.x line. Part of the stack-wide Python 3.12 + CPython 3.15 propagation (crossbario/autobahn-crossbar-fleet#37; mirrors autobahn-python #1963 and zlmdb #221) (#161)
+* **PyPy is temporarily unavailable.** cfxdb's own code is pure Python and PyPy-clean, but because cfxdb requires NumPy and no released NumPy ships a PyPy 3.12 (``pp80``) wheel — and, additionally, autobahn's cryptography floor (``>=51.0.1``) ships PyPy wheels for ``pp312`` only while NumPy ships them for ``pp311`` only, so no single PyPy has wheels for both — cfxdb has no viable PyPy build until those reconverge (expected ~NumPy 2.6/2.7 + PyPy 3.13). The blocker is purely wheel availability, not cfxdb or PyPy. The ``justfile`` ``_get-spec`` mapping keeps ``pypy312`` so ``just test pypy312`` can be run manually once NumPy ships PyPy wheels. Tracked in crossbario/autobahn-crossbar-fleet#37 (#161)
+
+**Dependencies**
+
+* Added ``numpy>=1.24.1`` as an explicit direct dependency. Previously inherited transitively via ``zlmdb``, which made NumPy optional in 26.12.1 (crossbario/zlmdb#224). Other floors unchanged: ``zlmdb>=26.6.1``, ``autobahn[all]>=26.6.1`` (#161)
+
 26.11.1 (2026-11-30)
 --------------------
 

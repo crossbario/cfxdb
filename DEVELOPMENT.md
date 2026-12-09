@@ -15,7 +15,8 @@ In addition to what CONTRIBUTING.md asks for, please include:
 
 Development is driven by [`just`](https://github.com/casey/just) and [`uv`](https://github.com/astral-sh/uv);
 run `just` to list all recipes. Every recipe takes the name of a managed virtual environment:
-`cpy314`, `cpy313`, `cpy312`, `cpy311` (CPython) or `pypy311` (PyPy).
+`cpy315`, `cpy314`, `cpy313`, `cpy312` (CPython). PyPy (`pypy312`) is mapped but
+not in the default matrix — see the note under "Supported runtimes" below.
 
 ```bash
 git clone https://github.com/crossbario/cfxdb.git
@@ -29,11 +30,16 @@ just install-dev cpy314
 
 ```bash
 just test cpy314            # the test suite
-just test pypy311           # the same on PyPy
+just test pypy312           # the same on PyPy (currently blocked, see below)
 just check cpy314           # formatting, typing and the other checks
 ```
 
-**Supported runtimes:** CPython 3.11–3.14 and PyPy 3.11.
+**Supported runtimes:** CPython 3.12–3.15. PyPy is targeted in principle
+(cfxdb's own code is pure Python) but is **temporarily unavailable**: cfxdb
+requires NumPy and no released NumPy ships a PyPy 3.12 wheel, so `just test
+pypy312` cannot resolve its dependencies yet. PyPy returns once NumPy ships PyPy
+wheels again. See
+[fleet#37](https://github.com/crossbario/autobahn-crossbar-fleet/issues/37).
 
 ## Code style
 

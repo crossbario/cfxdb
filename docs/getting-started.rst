@@ -9,7 +9,7 @@ Prerequisites
 
 Before you begin, ensure you have:
 
-* Python 3.9 or later installed
+* Python 3.12 or later installed
 * cfxdb installed (see :doc:`installation`)
 * Basic familiarity with LMDB concepts
 

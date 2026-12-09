@@ -14,7 +14,7 @@ Main CI workflow that runs on every push and PR:
 |-----|---------|
 | `identifiers` | Extract release type (development/stable) using wamp-cicd |
 | `check` | Code quality checks (ruff format, ruff lint, ty type checker) |
-| `test` | Test suite across Python 3.11, 3.12, 3.13, 3.14 |
+| `test` | Test suite across Python 3.12, 3.13, 3.14, 3.15 |
 | `docs` | Build Sphinx documentation |
 | `build` | Build sdist + wheel, upload verified artifacts |
 

@@ -51,8 +51,8 @@ jobs:
       - name: Install uv
         uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
 
-      - name: Set up Python 3.11
-        run: uv python install 3.11
+      - name: Set up Python 3.12
+        run: uv python install 3.12
 
       - name: Install just
         uses: extractions/setup-just@53165ef7e734c5c07cb06b3c8e7b647c5aa16db3 # v4.0.0
@@ -62,11 +62,11 @@ jobs:
 
       - name: Create venv and install dev dependencies
         run: |
-          just create cpy311
-          just install-dev cpy311
+          just create cpy312
+          just install-dev cpy312
 
       - name: Run code quality checks
-        run: just check cpy311
+        run: just check cpy312
 
   test:
     name: Test Suite
@@ -83,8 +83,12 @@ jobs:
     strategy:
       matrix:
         os: [ubuntu-24.04]
-        # Note: pypy311 excluded because zlmdb v25.10.1 lacks PyPy wheels on PyPI
-        env: ['cpy311', 'cpy312', 'cpy313', 'cpy314']
+        # PyPy excluded: cfxdb hard-depends on NumPy (numpy.datetime64 timestamps)
+        # and no released NumPy ships a PyPy 3.12 wheel; additionally autobahn's
+        # cryptography floor ships PyPy wheels for pp312 only while NumPy ships
+        # them for pp311 only, so no single PyPy has both. See the justfile ENVS
+        # note and crossbario/autobahn-crossbar-fleet#37.
+        env: ['cpy312', 'cpy313', 'cpy314', 'cpy315']
 
     continue-on-error: false
 
@@ -127,20 +131,20 @@ jobs:
       - name: Install uv
         uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
 
-      - name: Set up Python 3.11
-        run: uv python install 3.11
+      - name: Set up Python 3.12
+        run: uv python install 3.12
 
       - name: Install just
         uses: extractions/setup-just@53165ef7e734c5c07cb06b3c8e7b647c5aa16db3 # v4.0.0
 
       - name: Create venv and install dependencies
         run: |
-          just create cpy311
-          just install-dev cpy311
-          just install-docs cpy311
+          just create cpy312
+          just install-dev cpy312
+          just install-docs cpy312
 
       - name: Build documentation
-        run: just docs cpy311
+        run: just docs cpy312
 
   # Build distribution packages (sdist + wheel)
   # Artifacts are uploaded with checksums for chain-of-custody verification
@@ -164,22 +168,22 @@ jobs:
       - name: Install uv
         uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
 
-      - name: Set up Python 3.11
-        run: uv python install 3.11
+      - name: Set up Python 3.12
+        run: uv python install 3.12
 
       - name: Install just
         uses: extractions/setup-just@53165ef7e734c5c07cb06b3c8e7b647c5aa16db3 # v4.0.0
 
       - name: Create venv and install build tools
         run: |
-          just create cpy311
-          just install-build-tools cpy311
+          just create cpy312
+          just install-build-tools cpy312
 
       - name: Build distribution packages
-        run: just dist cpy311
+        run: just dist cpy312
 
       - name: Verify packages (twine check)
-        run: just verify-dist cpy311
+        run: just verify-dist cpy312
 
       - name: List built packages
         run: |
